@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Your favourite music is here</title>
+    <link rel="stylesheet" href="mini.css">
+</head>
+<audio id="localPlayer" style="display: none;"></audio>
+
+<body>
+    <nav>
+        <ul style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <li class="brand"><img src="logo.png" alt="Spotify"> Spotify Clone</li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                
+
+                 <!-- playing music from folder..... -->
+                    <div style="display: flex; align-items: center; gap: 2px; margin-right: 20px;"></div>
+                    <input type="file" id="fileInput" accept="audio/*" />
+                    <button onclick="playSelectedSong()"
+                        style="padding: 5px 10px; border-radius: 4px; border: none; background-color: #1DB954; color: white; cursor: pointer;">Play
+                        Selected Song</button>
+            </div>
+
+            <!-- //youTube.... -->
+            <div style="display: flex; align-items: center; gap: 5px; margin-right: 20px;">
+                <input type="text" id="searchInput" placeholder="Search music..."
+                    style="padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+                <button onclick="searchYouTube()" id="youtubeSearchBtn"
+                    style="padding: 5px 10px; border-radius: 4px; border: none; background-color: #1DB954; color: white; cursor: pointer;">
+                    Search YouTube
+                </button>
+            </div>
+            <!-- Single YouTube Player Container -->
+            <div id="playerContainer" style="
+    display: none;
+    position: fixed;
+    top: 300px;
+    right: 0; 
+    width: 300px; /* Adjust width as needed */
+    background: #111;
+    padding: 10px;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.5);
+    z-index: 9999;
+    text-align: center;">
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h3 id="videoTitle" style="color: white; margin: 0;"></h3>
+                    <button onclick="closePlayer()" style="
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;">
+                        &times;
+                    </button>
+                </div>
+
+                <iframe id="youtubePlayer" width="100%" height="100%" style="border: none;"
+                    allow="autoplay; encrypted-media" allowfullscreen>
+                </iframe>
+            </div>
+
+        </ul>
+    </nav>
+
+    <!-- Close button -->
+    <button onclick="closePlayer()" style="
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+    ">&times;</button>
+
+    <!-- Button to reopen recommendations -->
+    <button id="openRecommendations" style="background: none; border: none; color: rgb(1, 1, 1); cursor: pointer;">
+        <h1> Show Recommendations<h1>
+    </button>
+
+    <div class="recommendations" id="recommendationsSection" style="display: none;"> <!-- Initially hidden -->
+
+        <!-- For song recommendations..... -->
+        <h2>Recommended for You</h2>
+        <button id="closeRecommendations" style="background: none; border: none; color: white; cursor: pointer;">&times;
+            Close</button>
+        <select id="genreSelect" onchange="updateRecommendations()">
+            <option value="">Select a Genre</option>
+            <option value="Pop">Pop</option>
+            <option value="Rock">Rock</option>
+            <option value="Folk">Folk</option>
+            <option value="Hip-Hop">Hip-Hop</option>
+        </select>
+        <div id="recommendedSongsContainer"></div>
+    </div>
+    <div class="container" style="display: flex; flex-direction: row;">
+        <div class="songList">
+            <h1>All time favourite Playlist</h1>
+            <div class="songItemContainer">
+                <div class="songItem">
+                    <img src="cover/1.jpeg" alt="1">
+                    <span class="songName" name="songName">SHAPE OF U</span>
+                    <span class="songlistplay"><span class="timestamp">03:51 <i id="0"
+                                class="fas songItemPlay fa-play-circle"></i> </span></span>
+                    <button class="btn1" data-title="Shape Of You" data-artist="Ed Sheeran" data-url="song.mp3">
+                        📁Library </button>
+
+                </div>
+                <div class="songItem">
+                    <img src="cover/2.jpeg" alt="1">
+                    <span class="songName">FINDING HER</span>
+                    <span class="songlistplay"><span class="timestamp">03:23 <i id="1"
+                                class="fas songItemPlay fa-play-circle"></i> </span></span>
+                    <button class="btn1" data-title="FINDING HER" data-artist="kushagra" data-url="song.mp3">
+                        📁Library </button>
+
+
+
+                </div>
+                <div class="songItem">
+                    <img src="cover/3.jpg" alt="1">
+                    <span class="songName">BELIEVER</span>
+                    <span class="songlistplay"><span class="timestamp">03:24 <i id="2"
+                                class="fas songItemPlay fa-play-circle"></i> </span></span>
+                    <button class="btn1" data-title="Believer" data-artist="Imagine Draggons" data-url="song.mp3">
+                        📁Library </button>
+
+
+                </div>
+
+                <div class="songItem">
+                    <img src="cover/4.jpg" alt="1">
+                    <span class="songName">Jhol</span>
+                    <span class="songlistplay"><span class="timestamp">04:38 <i id="3"
+                                class="fas songItemPlay fa-play-circle"></i> </span></span>
+                    <button class="btn1" data-title="Jhol" data-artist="Coke studio" data-url="song.mp3">
+                        📁Library </button>
+
+
+                </div>
+                <div class="songItem">
+                    <img src="cover/5.jpg" alt="1">
+                    <span class="songName">BABY</span>
+                    <span class="songlistplay"><span class="timestamp">04:23 <i id="4"
+                                class="fas songItemPlay fa-play-circle"></i> </span></span>
+                    <button class="btn1" data-title="BABY" data-artist="justin biebe" data-url="song.mp3">
+                        📁Library </button>
+
+
+                </div>
+
+                <div class="songItem">
+                    <img src="cover/6.jpg" alt="1">
+                    <span class="songName">UNSTOPABLE</span>
+                    <span class="songlistplay"><span class="timestamp">03:35 <i id="5"
+                                class="far songItemPlay fa-play-circle"></i> </span></span>
+                    <button class="btn1" data-title="UNSTOPABLE" data-artist="Sia" data-url="song.mp3">
+                        📁Library </button>
+
+                </div>
+
+                <div class="songItem">
+                    <img src="cover/7.jpg" alt="1">
+                    <span class="songName">SIGMA BOY</span>
+                    <span class="songlistplay"><span class="timestamp">02:12 <i id="6"
+                                class="fas songItemPlay fa-play-circle"></i> </span></span>
+                    <button class="btn1" data-title="SIGMA BOY" data-artist="Betsy & Maria" data-url="song.mp3">
+                        📁Library </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="songBanner"></div>
+    <div class="bottom">
+        <input type="range" name="range" id="myProgressBar" min="0" value="0" max="100" />
+        <div class="icons">
+            <!-- fontawesome icons -->
+            <i class="fas fa-3x fa-step-backward" id="previous"></i>
+            <i class="far fa-3x fa-play-circle" id="masterPlay"></i>
+            <i class="fas fa-3x fa-step-forward" id="next"></i>
+        </div>
+        <div class="songInfo">
+            <img src="playing.gif" width="42" alt="" id="gif" />
+            <span id="masterSongName">Shape Of You-Ed Sheeran</span>
+        </div>
+
+            <!-- <button id="like-button">❤️</button> -->
+            <!-- Use Font Awesome for the heart icon -->
+
+<button id="like-button" style="background: none; border: none; cursor: pointer;">
+  <i class="fa fa-heart" id="heart-icon"></i>
+</button>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    </div>
+    <script src="mini.js"></script>
+    <script src="https://kit.fontawesome.com/78e8b0ffc5.js" crossorigin="anonymous"></script>
+    <script> window.addEventListener("DOMContentLoaded", () => {
+            displayUserLibrary();
+        });
+    </script>
+    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" width="560" height="315" allow="autoplay" frameborder="0"
+        allowfullscreen></iframe>
+
+    <script>
+
+    </script>
+</body>
+
+</html>

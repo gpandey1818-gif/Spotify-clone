@@ -1,0 +1,406 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+body{
+    background-color: #1db954;
+}
+.songList{
+   margin-top:-30px;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Full viewport height */
+    width: 100vw;
+    overflow: hidden;
+}
+*{
+    margin: 0;
+    padding: 0;
+}
+
+nav{
+    font-family: 'Ubuntu', sans-serif;
+}
+
+nav ul{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    height: 65px;
+    background-color: black;
+    color: white;
+}
+
+nav ul li{
+    padding: 0 12px;
+}
+.brand img{
+    width: 44px;
+    padding: 0 8px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    font-weight: bolder;
+    font-size: 1.3rem;
+}
+
+.container{
+   min-height: 72vh;
+   background-color: black;
+   color: rgb(11, 11, 11);
+   font-family: 'Varela Round', sans-serif;
+   display: flex;
+   margin: 23px auto;
+   width: 70%;
+   border-radius: 12px;
+   padding: 34px;
+   background-image: url('backgroundPic.jpg');
+}
+
+.bottom{
+    position: sticky;
+    bottom: 0;
+    height: 130px;
+    background-color: rgb(12, 12, 12);
+    color: rgb(170, 156, 156);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    bottom: 0;
+    flex-direction: column;
+}
+.icons{
+    margin:0 10px 0; 
+    height: 10%;
+}
+.icons i{
+    cursor: pointer;
+}
+#fileInput{
+position: relative;
+left: 10%;
+}
+#myProgressBar{
+    width: 80vw; 
+    cursor: pointer;
+    text-align: center;
+}
+
+.songItemContainer{
+    margin-top: 71px;
+}
+
+.songItem{
+    height: 50px;
+    display: flex;
+    background-color: rgb(7, 7, 7);
+    
+    color: rgb(244, 240, 240);
+    margin: 14px 0;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 34px;
+}
+
+.songItem img{
+    width: 43px;
+    margin: 0 23px;
+    border-radius: 34px;
+}
+
+.timestamp{
+    margin: 0 23px;
+}
+
+.timestamp i{
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+.songInfo{
+    position: absolute;
+    left: 9vw;
+    top: 1vw;
+    height: 10px;
+    font-family: 'Varela Round', sans-serif;
+}
+
+.songInfo img{
+    opacity: 10;
+    transition: opacity 0.4s ease-in;
+}
+#youtubePlayer {
+    position: absolute;
+    top: 90px;      /* Moves it down — increase for lower position */
+    right: 10px;     /* Moves it to the right edge */
+    width: 350px;
+    height: 225px;
+    z-index: 1000;
+}
+@media only screen and (max-width: 1100px) {
+    body {
+      background-color: red;
+    }
+  }
+  /* Default Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1db954;
+    padding: 10px 20px;
+    font-size: 18px;
+    color: white;
+}
+  /* Mobile Styles */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        font-size: 16px;
+        padding: 10px;
+    }
+    .navbar a {
+        margin: 5px 0;
+        font-size: 16px;
+    }
+}
+
+/* =========================================================================================================================================== */
+/* Recommendations Section Styles */
+.recommendations {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #282828; /* Dark background for the recommendations section */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Subtle shadow for depth */
+}
+
+.recommendations h2 {
+    margin-bottom: 15px; /* Space below the heading */
+    color: #1DB954; /* Green color for the heading */
+    font-size: 24px; /* Larger font size for the heading */
+}
+
+#genreSelect {
+    padding: 10px; /* Padding inside the dropdown */
+    border-radius: 4px; /* Rounded corners */
+    border: 1px solid #1DB954; /* Green border */
+    background-color: #1DB954; /* Green background */
+    color: rgb(12, 12, 12); /* White text color */
+    font-size: 16px; /* Font size for the dropdown */
+    cursor: pointer; /* Pointer cursor on hover */
+    margin-bottom: 15px; /* Space below the dropdown */
+    width: 100%; /* Full width */
+    transition: background-color 0.3s; /* Smooth transition for background color */
+}
+
+#genreSelect:hover {
+    background-color: #16a34a; /* Darker green on hover */
+}
+
+#recommendedSongsContainer {
+    margin-top: 10px; /* Space above the recommended songs */
+}
+
+/* Recommended Songs Item Styles */
+.recommendedSongItem {
+    display: flex; /* Flexbox for layout */
+    align-items: center; /* Center items vertically */
+    padding: 10px; /* Padding inside each song item */
+    background-color: #3a3a3a; /* Darker background for song items */
+    border-radius: 5px; /* Rounded corners */
+    margin-bottom: 10px; /* Space between song items */
+    transition: background-color 0.3s; /* Smooth transition for background color */
+}
+
+.recommendedSongItem:hover {
+    background-color: #4a4a4a; /* Darker background on hover */
+}
+
+.recommendedSongItem span {
+    color: #ffffff; /* White text color for song names */
+    flex-grow: 1; /* Allow song name to take available space */
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .recommendations {
+        padding: 15px; /* Adjust padding for smaller screens */
+    }
+
+    #genreSelect {
+        font-size: 14px; /* Smaller font size for dropdown */
+    }
+
+    .recommendedSongItem {
+        padding: 8px; /* Adjust padding for song items */
+    }
+}
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+  #libraryToggleButtons {
+    margin-top: 10px;
+    position: sticky;
+  }
+  .btn {
+    background-color: #1db954;
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    margin-right: 8px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+  }
+  .btn:hover {
+    background-color: #17a44d;
+  }
+#showLibraryBtn, #hideLibraryBtn {
+    position: sticky;
+    right: 20px;   
+    z-index: 1000; 
+     top: 500px;  
+    /* z-index: 1000;   */
+}
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+.btn {
+    background-color: #1DB954;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.btn:hover {
+    background-color: #17a74a;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+.btn1 {
+    background-color: #1DB954;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.btn1:hover {
+    background-color: #17a74a;
+}
+
+.btn1:active {
+    transform: scale(0.95);
+}
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+/* mic button css */
+#mic-btn {
+    position: fixed;
+    top: 11.5%;
+    right: 20px;
+    transform: translateY(-50%);
+    background-color: #1DB954;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+#status {
+    position: fixed;
+    top: 13%;
+    right: 80px;
+    transform: translateY(-50%);
+    background-color: #222;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    max-width: 200px;
+    z-index: 999;
+}
+    /* Additional styles for like button in bottom bar */
+    .bottom {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      background: #222;
+      padding: 10px 15px;
+      color: white;
+      gap: 15px;
+      user-select: none;
+    }
+
+    #myProgressBar {
+      flex-grow: 1;
+      cursor: pointer;
+    }
+
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 32px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .songInfo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 220px;
+    }
+
+    #historyList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* History container below navbar */
+#historyContainer {
+    position: relative;
+    z-index: 10;
+    margin-top: 60px; 
+    padding: 15px;
+    background-color: #333;
+    display: none;
+}
+
+#historyList li {
+    padding: 5px 0;
+    border-bottom: 1px solid #555;
+}
+
+/* Add this to your CSS */
+#heart-icon {
+  color: white; /* default unliked */
+  font-size: 24px;
+  transition: color 0.3s;
+}
+
+.liked #heart-icon {
+  color: red; /* liked color */
+}
+.hidden {
+        display: none;
+    }
+
